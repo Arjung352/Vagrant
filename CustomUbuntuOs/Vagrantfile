@@ -1,0 +1,22 @@
+Vagrant.configure('2') do |config|
+    #providing a box name for the virtual box
+    config.vm.box="ubuntu/jammy64"
+
+    #Private network with static IP
+    config.vm.network "private_network", ip:'192.168.56.17'
+    
+    
+    #Public network (bridged), with no static IP
+    config.vm.network 'public_network', bridge:'en0: Ethernet'
+
+    
+    #By default /vagrant folder in the vm stores the data in the home folder of the device 
+    config.vm.synced_folder './scripts', '/opt/scripts'
+
+    #providing the resources for the virtual box 
+    config.vm.provider 'virtualbox' do |vb|
+        vb.memory=1024
+        vb.cpus=2
+    end
+end
+     
